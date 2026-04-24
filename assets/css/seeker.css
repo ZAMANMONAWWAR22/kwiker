@@ -1,0 +1,815 @@
+/* ============================================================
+   Kwiker – Seeker (User) Portal Styles
+   Mobile-first, based on reference/user.png
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+    --primary:       #1e40af;
+    --primary-dark:  #1e3a8a;
+    --primary-light: #dbeafe;
+    --accent:        #2563eb;
+    --green:         #22c55e;
+    --orange:        #f97316;
+    --red:           #ef4444;
+    --yellow:        #eab308;
+    --purple:        #8b5cf6;
+    --bg:            #f0f4f8;
+    --card:          #ffffff;
+    --text:          #0f172a;
+    --muted:         #64748b;
+    --border:        #e2e8f0;
+    --shadow:        0 2px 12px rgba(0,0,0,0.07);
+    --radius:        16px;
+    --radius-sm:     10px;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 14px;
+    line-height: 1.5;
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+/* ============================================================
+   Top App Bar
+   ============================================================ */
+.app-bar {
+    background: var(--primary);
+    padding: 14px 20px 18px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.app-bar-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+
+.app-bar-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.app-bar-logo-text {
+    font-size: 18px;
+    font-weight: 800;
+    color: white;
+    letter-spacing: -0.3px;
+}
+
+.app-bar-greeting { color: white; font-size: 15px; font-weight: 700; }
+.app-bar-sub { color: rgba(255,255,255,0.65); font-size: 12px; }
+
+.app-bar-actions { display: flex; gap: 8px; align-items: center; }
+
+.icon-btn {
+    background: rgba(255,255,255,0.15);
+    border: none;
+    color: white;
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.2s;
+    text-decoration: none;
+    position: relative;
+}
+
+.icon-btn:hover { background: rgba(255,255,255,0.25); }
+
+.notif-dot {
+    position: absolute;
+    top: 6px; right: 6px;
+    width: 8px; height: 8px;
+    background: var(--red);
+    border-radius: 50%;
+    border: 2px solid var(--primary);
+}
+
+/* ============================================================
+   Search Bar
+   ============================================================ */
+.search-bar {
+    background: white;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+    margin: 12px 20px 0;
+    box-shadow: var(--shadow);
+}
+
+.search-bar i { color: var(--muted); font-size: 14px; }
+
+.search-bar input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 13.5px;
+    color: var(--text);
+    font-family: inherit;
+    background: transparent;
+}
+
+.search-bar input::placeholder { color: #94a3b8; }
+
+/* ============================================================
+   Page Content
+   ============================================================ */
+.page-content { padding: 16px 20px 100px; }
+
+/* ============================================================
+   Section Header
+   ============================================================ */
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    margin-top: 22px;
+}
+
+.section-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.see-all {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+}
+
+/* ============================================================
+   Service Category Grid
+   ============================================================ */
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.service-card {
+    background: var(--card);
+    border-radius: var(--radius-sm);
+    padding: 14px 8px 10px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.18s, box-shadow 0.18s;
+    border: 2px solid transparent;
+}
+
+.service-card:hover, .service-card:active {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(30,64,175,0.13);
+    border-color: var(--primary-light);
+}
+
+.service-card.selected { border-color: var(--accent); background: var(--primary-light); }
+
+.service-icon {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    margin: 0 auto 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.service-icon.blue   { background: #dbeafe; color: #1d4ed8; }
+.service-icon.green  { background: #dcfce7; color: #16a34a; }
+.service-icon.orange { background: #ffedd5; color: #ea580c; }
+.service-icon.purple { background: #ede9fe; color: #7c3aed; }
+.service-icon.cyan   { background: #cffafe; color: #0891b2; }
+.service-icon.red    { background: #fee2e2; color: #dc2626; }
+.service-icon.yellow { background: #fef9c3; color: #a16207; }
+.service-icon.pink   { background: #fce7f3; color: #be185d; }
+
+.service-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.3;
+}
+
+/* ============================================================
+   Promo Banner
+   ============================================================ */
+.promo-banner {
+    background: linear-gradient(135deg, #1e40af, #2563eb);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.promo-text h3 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.promo-text p  { font-size: 12px; opacity: 0.8; }
+
+.promo-badge {
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    width: 56px; height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+/* ============================================================
+   Trust Badges (Why Choose Kwiker)
+   ============================================================ */
+.trust-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.trust-item {
+    text-align: center;
+    background: var(--card);
+    border-radius: var(--radius-sm);
+    padding: 14px 6px;
+    box-shadow: var(--shadow);
+}
+
+.trust-icon {
+    font-size: 20px;
+    margin-bottom: 6px;
+    display: block;
+}
+
+.trust-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.3;
+}
+
+/* ============================================================
+   Recent Booking Strip
+   ============================================================ */
+.booking-strip {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.booking-item {
+    background: var(--card);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: var(--shadow);
+    text-decoration: none;
+    transition: transform 0.15s;
+}
+
+.booking-item:hover { transform: translateX(2px); }
+
+.booking-item-icon {
+    width: 42px; height: 42px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.booking-item-info { flex: 1; min-width: 0; }
+.booking-item-title { font-size: 13px; font-weight: 600; color: var(--text); }
+.booking-item-sub   { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+/* ============================================================
+   Status Badges
+   ============================================================ */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.badge-completed   { background: #dcfce7; color: #15803d; }
+.badge-pending     { background: #fef9c3; color: #a16207; }
+.badge-in_progress { background: #dbeafe; color: #1d4ed8; }
+.badge-cancelled   { background: #fee2e2; color: #dc2626; }
+
+/* ============================================================
+   Booking Flow — Step Indicator
+   ============================================================ */
+.step-indicator {
+    display: flex;
+    align-items: center;
+    padding: 16px 20px;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    gap: 0;
+}
+
+.step {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    position: relative;
+}
+
+.step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 14px;
+    left: 60%;
+    right: -40%;
+    height: 2px;
+    background: var(--border);
+    z-index: 0;
+}
+
+.step.done:not(:last-child)::after,
+.step.active:not(:last-child)::after { background: var(--accent); }
+
+.step-circle {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--border);
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    z-index: 1;
+    transition: all 0.2s;
+}
+
+.step.done   .step-circle { background: var(--green);  color: white; }
+.step.active .step-circle { background: var(--accent); color: white; box-shadow: 0 0 0 4px var(--primary-light); }
+
+.step-label {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.2;
+}
+
+.step.active .step-label { color: var(--accent); }
+.step.done   .step-label { color: var(--green); }
+
+/* ============================================================
+   Issue Checkboxes (Step 2)
+   ============================================================ */
+.issue-list { display: flex; flex-direction: column; gap: 10px; }
+
+.issue-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--card);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.issue-item:hover { border-color: var(--primary-light); }
+.issue-item.selected { border-color: var(--accent); background: #eff6ff; }
+
+.issue-checkbox {
+    width: 20px; height: 20px;
+    border-radius: 6px;
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+}
+
+.issue-item.selected .issue-checkbox {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+}
+
+.issue-label { font-size: 13.5px; font-weight: 500; color: var(--text); }
+
+/* ============================================================
+   Date & Time Picker (Step 3)
+   ============================================================ */
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.calendar-month { font-size: 15px; font-weight: 700; color: var(--text); }
+
+.cal-nav {
+    background: var(--bg);
+    border: none;
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 13px;
+    transition: background 0.2s;
+}
+
+.cal-nav:hover { background: var(--primary-light); color: var(--accent); }
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    text-align: center;
+}
+
+.cal-day-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    padding: 4px 0;
+}
+
+.cal-day {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 13px;
+    cursor: pointer;
+    color: var(--text);
+    font-weight: 500;
+    transition: all 0.15s;
+}
+
+.cal-day:hover     { background: var(--primary-light); color: var(--accent); }
+.cal-day.today     { font-weight: 700; color: var(--accent); }
+.cal-day.selected  { background: var(--accent); color: white; }
+.cal-day.disabled  { color: #cbd5e1; cursor: default; pointer-events: none; }
+.cal-day.other-month { color: #cbd5e1; }
+
+.time-slots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+
+.time-slot {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.18s;
+}
+
+.time-slot:hover   { border-color: var(--accent); background: #eff6ff; }
+.time-slot.selected { border-color: var(--accent); background: var(--accent); color: white; }
+.time-slot.full    { border-color: var(--border); background: #f8fafc; color: var(--muted); cursor: not-allowed; }
+
+.time-slot-time { font-size: 13px; font-weight: 700; }
+.time-slot-label { font-size: 11px; margin-top: 2px; opacity: 0.75; }
+
+/* ============================================================
+   Technician Cards (Step 4)
+   ============================================================ */
+.tech-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+    border: 2px solid transparent;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.tech-card.selected { border-color: var(--accent); box-shadow: 0 4px 16px rgba(37,99,235,0.15); }
+
+.tech-avatar {
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 16px;
+    color: white;
+    flex-shrink: 0;
+}
+
+.tech-info { flex: 1; min-width: 0; }
+.tech-name  { font-size: 14px; font-weight: 700; color: var(--text); }
+.tech-cat   { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+.tech-rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 4px;
+}
+
+.tech-rating i { color: var(--yellow); font-size: 11px; }
+.tech-rating span { font-size: 12px; font-weight: 600; color: var(--text); }
+.tech-rating small { font-size: 11px; color: var(--muted); }
+
+.tech-right { text-align: right; flex-shrink: 0; }
+.tech-rate  { font-size: 14px; font-weight: 700; color: var(--text); }
+.tech-jobs  { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+.btn-book {
+    margin-top: 8px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-family: inherit;
+}
+
+.btn-book:hover { background: var(--primary); }
+
+/* ============================================================
+   Booking Confirmation (Step 5)
+   ============================================================ */
+.confirm-hero {
+    text-align: center;
+    padding: 32px 20px 24px;
+}
+
+.confirm-icon {
+    width: 80px; height: 80px;
+    background: #dcfce7;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    font-size: 32px;
+    color: var(--green);
+    animation: pop 0.4s ease;
+}
+
+@keyframes pop {
+    0%   { transform: scale(0.5); opacity: 0; }
+    80%  { transform: scale(1.1); }
+    100% { transform: scale(1);   opacity: 1; }
+}
+
+.confirm-title { font-size: 20px; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+.confirm-sub   { font-size: 13px; color: var(--muted); }
+
+.booking-detail-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin: 16px 0;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 10px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.detail-row:last-child { border-bottom: none; }
+
+.detail-label { font-size: 12.5px; color: var(--muted); font-weight: 500; }
+.detail-value { font-size: 13px; font-weight: 600; color: var(--text); text-align: right; max-width: 60%; }
+
+/* ============================================================
+   Track Booking Stepper
+   ============================================================ */
+.track-stepper { padding: 8px 0; }
+
+.track-step {
+    display: flex;
+    gap: 16px;
+    padding-bottom: 24px;
+    position: relative;
+}
+
+.track-step:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 17px;
+    top: 36px;
+    bottom: 0;
+    width: 2px;
+    background: var(--border);
+}
+
+.track-step.done::before  { background: var(--green); }
+.track-step.active::before { background: linear-gradient(var(--accent), var(--border)); }
+
+.track-dot {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    background: var(--card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: var(--muted);
+    flex-shrink: 0;
+    z-index: 1;
+    transition: all 0.3s;
+}
+
+.track-step.done   .track-dot { border-color: var(--green);  background: var(--green);  color: white; }
+.track-step.active .track-dot { border-color: var(--accent); background: var(--accent); color: white; animation: pulse 1.5s infinite; }
+
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(37,99,235,0.4); }
+    50%       { box-shadow: 0 0 0 8px rgba(37,99,235,0); }
+}
+
+.track-info { flex: 1; padding-top: 6px; }
+.track-title { font-size: 13.5px; font-weight: 700; color: var(--text); }
+.track-time  { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+.btn-primary {
+    width: 100%;
+    background: linear-gradient(135deg, #1e40af, #2563eb);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 15px rgba(30,64,175,0.35);
+    transition: all 0.2s;
+    text-decoration: none;
+}
+
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(30,64,175,0.45); }
+
+.btn-outline {
+    width: 100%;
+    background: transparent;
+    color: var(--accent);
+    border: 2px solid var(--accent);
+    border-radius: 14px;
+    padding: 13px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s;
+    text-decoration: none;
+}
+
+.btn-outline:hover { background: #eff6ff; }
+
+.btn-group { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+
+/* ============================================================
+   Textarea
+   ============================================================ */
+.form-group { margin-bottom: 16px; }
+
+.form-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+}
+
+.form-control {
+    width: 100%;
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    font-size: 14px;
+    color: var(--text);
+    font-family: inherit;
+    outline: none;
+    resize: vertical;
+    transition: border-color 0.2s;
+}
+
+.form-control:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+
+/* ============================================================
+   Bottom Navigation
+   ============================================================ */
+.bottom-nav {
+    position: fixed;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 480px;
+    background: white;
+    border-top: 1px solid var(--border);
+    display: flex;
+    z-index: 200;
+    box-shadow: 0 -4px 16px rgba(0,0,0,0.07);
+}
+
+.bottom-nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 4px 12px;
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.bottom-nav-item i { font-size: 18px; }
+.bottom-nav-item.active { color: var(--accent); }
+.bottom-nav-item.active i { color: var(--accent); }
+
+/* ============================================================
+   Card generic
+   ============================================================ */
+.card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+}
+
+/* ============================================================
+   Utility
+   ============================================================ */
+.mt-4  { margin-top: 4px; }
+.mt-8  { margin-top: 8px; }
+.mt-12 { margin-top: 12px; }
+.mt-16 { margin-top: 16px; }
+.mt-20 { margin-top: 20px; }
+.text-muted  { color: var(--muted); }
+.text-center { text-align: center; }
+.fw-700 { font-weight: 700; }
+.text-green { color: var(--green); }
+.text-red   { color: var(--red); }
+.text-blue  { color: var(--accent); }
